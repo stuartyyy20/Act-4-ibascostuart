@@ -1,0 +1,193 @@
+:focus{outline: 2px solid rgba(139,92,246,0.12); outline-offset:2px}
+
+/* Animated cloud background layers (soft, subtle, cyberpunk tint) */
+body::before,
+body::after{
+  content: "";
+  position: fixed;
+  left: -25%;
+  top: 0;
+  width: 150%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1; /* send clouds behind everything */
+  opacity: 0.45;
+  background-repeat: repeat-x;
+  background-size: 800px 200px;
+}
+
+body::before{
+  background-image: radial-gradient(120px 60px at 10% 30%, rgba(255,255,255,0.06), transparent 40%),
+                    radial-gradient(180px 80px at 30% 20%, rgba(255,45,149,0.06), transparent 40%),
+                    radial-gradient(140px 70px at 60% 40%, rgba(0,240,255,0.04), transparent 35%),
+                    radial-gradient(200px 90px at 85% 30%, rgba(139,92,246,0.04), transparent 38%);
+  animation: cloudMove 80s linear infinite;
+}
+
+body::after{
+  background-image: radial-gradient(80px 40px at 5% 50%, rgba(255,255,255,0.03), transparent 40%),
+                    radial-gradient(120px 50px at 25% 60%, rgba(0,240,255,0.03), transparent 35%),
+                    radial-gradient(100px 50px at 55% 55%, rgba(255,45,149,0.02), transparent 40%),
+                    radial-gradient(160px 70px at 80% 65%, rgba(139,92,246,0.02), transparent 45%);
+  animation: cloudMoveReverse 140s linear infinite;
+  opacity: 0.35;
+}
+
+@keyframes cloudMove{
+  from{transform: translateX(0)}
+  to{transform: translateX(-30%)}
+}
+@keyframes cloudMoveReverse{
+  from{transform: translateX(0)}
+  to{transform: translateX(25%)}
+}
+
+/* Ensure app content sits above animated clouds */
+.min-h-screen{position:relative; z-index:2}
+
+/* stickman walking animation */
+.stickman-bg{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:0; /* behind UI components like calculator */
+  overflow:hidden;
+}
+
+.stickman{
+  position:absolute;
+  width:40px;
+  height:80px;
+  top:var(--y,50%);
+  left:-10%;
+  transform:translateY(-50%);
+  opacity:0.85;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='80' viewBox='0 0 40 80'%3E%3Ccircle cx='20' cy='10' r='10' stroke='white' stroke-width='2' fill='none'/%3E%3Cline x1='20' y1='20' x2='20' y2='50' stroke='white' stroke-width='2'/%3E%3Cline x1='20' y1='30' x2='5' y2='45' stroke='white' stroke-width='2'/%3E%3Cline x1='20' y1='30' x2='35' y2='45' stroke='white' stroke-width='2'/%3E%3Cline x1='20' y1='50' x2='5' y2='70' stroke='white' stroke-width='2'/%3E%3Cline x1='20' y1='50' x2='35' y2='70' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:walk 18s linear infinite;
+}
+
+@keyframes walk{
+  from{left:-10%;}
+  to{left:110%;}
+}
+
+:root{
+  --bg-1: #0f0f18;
+  --bg-2: #06030a;
+  --neon-pink: #ff2d95;
+  --neon-cyan: #00f0ff;
+  --neon-purple: #8b5cf6;
+  --glass: rgba(255,255,255,0.03);
+  --panel: rgba(255,255,255,0.03);
+}
+
+/* Global body and typography */
+html,body,#root{height:100%;}
+body{
+  margin:0;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(0,240,255,0.06), transparent 8%),
+              radial-gradient(1000px 500px at 90% 80%, rgba(255,45,149,0.05), transparent 10%),
+              linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  color: #e6f0ff;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page container */
+.max-w-5xl{max-width:1100px;margin-left:auto;margin-right:auto}
+.max-w-4xl{max-width:920px;margin-left:auto;margin-right:auto}
+.px-4{padding-left:16px;padding-right:16px}
+.py-12{padding-top:48px;padding-bottom:48px}
+
+/* Neon nav */
+nav{
+  background: linear-gradient(90deg, rgba(10,8,20,0.55), rgba(10,8,30,0.45));
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6), 0 0 30px rgba(139,92,246,0.06) inset;
+}
+nav .font-bold{font-family: Orbitron, sans-serif;color:var(--neon-pink)}
+
+/* Glass panels used as .bg-white replacement */
+.bg-white{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+.bg-slate-50{background:rgba(255,255,255,0.02)}
+
+.rounded-2xl{border-radius:16px}
+.rounded-lg{border-radius:10px}
+
+.shadow-sm{box-shadow:0 6px 18px rgba(2,6,23,0.5)}
+.shadow-lg{box-shadow:0 10px 40px rgba(139,92,246,0.08), 0 2px 6px rgba(0,0,0,0.6)}
+.shadow-xl{box-shadow:0 18px 60px rgba(0,0,0,0.7)}
+
+/* Buttons with neon accent */
+button{
+  font-family: inherit;
+}
+.bg-indigo-600{
+  background: linear-gradient(90deg,var(--neon-purple),var(--neon-pink));
+  color: white !important;
+  box-shadow: 0 6px 30px rgba(139,92,246,0.15), 0 0 20px rgba(255,45,149,0.06);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.bg-indigo-50{background: linear-gradient(90deg, rgba(139,92,246,0.06), rgba(255,45,149,0.03))}
+
+/* Text colors (map from original classes) */
+.text-slate-900{color:#e6f0ff}
+.text-slate-800{color:#d8e8ff}
+.text-slate-600{color:#9fb0d4}
+.text-slate-500{color:#7f98bb}
+.text-indigo-600{color:var(--neon-purple)}
+
+/* Inputs */
+input[type="text"], input[type="number"], textarea{
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #e6f0ff;
+  padding:10px 12px;
+  border-radius:10px;
+}
+input:focus{
+  outline: none;
+  box-shadow: 0 0 20px rgba(0,240,255,0.06);
+  border-color: rgba(0,240,255,0.18);
+}
+
+/* Cards and placeholders */
+.card, .p-6{padding:24px}
+.border{border:1px solid rgba(255,255,255,0.04)}
+.border-slate-100{border-color:rgba(255,255,255,0.03)}
+.border-dashed{border-style:dashed}
+
+.text-center{text-align:center}
+
+/* Billing confirmed badge */
+.font-mono{font-family: "Roboto Mono", monospace;}
+
+/* Subtle animated neon accent for headings */
+h1, h2, h3{letter-spacing:0.2px}
+h1 span, .font-extrabold{background: linear-gradient(90deg,var(--neon-cyan),var(--neon-pink)); -webkit-background-clip: text; background-clip:text; color:transparent}
+
+/* Small utilities */
+.inline-flex{display:inline-flex}
+.items-center{align-items:center}
+.justify-center{justify-content:center}
+.gap-2{gap:8px}
+.grid{display:grid}
+.md\:grid-cols-3{grid-template-columns:repeat(3,1fr)}
+.md\:grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.gap-6{gap:24px}
+.space-y-6 > * + *{margin-top:24px}
+
+/* Footer */
+footer{opacity:0.6;color:#9fb0d4}
+
+/* Neon glow helper for icons */
+.icon-neon{filter:drop-shadow(0 0 8px rgba(0,240,255,0.08));}
+
+/* Focus outlines for keyboard users */
+:focus{outline: 2px solid rgba(139,92,246,0.12); outline-offset:2px}
